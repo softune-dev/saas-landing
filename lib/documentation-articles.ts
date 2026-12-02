@@ -70,7 +70,7 @@ export const DOC_ARTICLES: Record<string, DocArticleContent> = {
         content: [
           "10 products, 50 orders a month and 100MB of media storage",
           "Cash on Delivery, manual payments, Softune Pay, Steadfast and the store chat assistant",
-          "10 AI requests a day with the AI assistant",
+          "5 AI requests a day with the AI assistant",
           "An AI store setup and 5 images at sign-up",
           "No credit card, and 0% commission on orders",
         ],
@@ -1385,7 +1385,7 @@ export const DOC_ARTICLES_BN: Record<string, DocArticleContent> = {
         content: [
           "10টি প্রোডাক্ট, মাসে 50টি অর্ডার ও 100MB মিডিয়া স্টোরেজ",
           "ক্যাশ অন ডেলিভারি, ম্যানুয়াল পেমেন্ট, Softune Pay, Steadfast ও স্টোর চ্যাট অ্যাসিস্ট্যান্ট",
-          "AI অ্যাসিস্ট্যান্টে দিনে 10টি AI রিকোয়েস্ট",
+          "AI অ্যাসিস্ট্যান্টে দিনে 5টি AI রিকোয়েস্ট",
           "সাইন-আপে AI স্টোর সেটআপ ও 5টি ছবি",
           "ক্রেডিট কার্ড লাগে না, অর্ডারে 0% কমিশন",
         ],

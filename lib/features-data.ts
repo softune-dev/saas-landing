@@ -190,7 +190,7 @@ export const FEATURE_PAGES: Record<string, FeatureData> = {
     titleEnd: "",
     description:
       "SoftuneBD’s AI is powered by Google Gemini. It writes product copy, suggests theme changes, and chats about your store data. You review every change before it saves.",
-    planNote: "Every plan has the AI assistant: 10 requests a day on Free, 30 on Starter, 100 on Growth and 150 on Business.",
+    planNote: "Every plan has the AI assistant: 5 requests a day on Free, 30 on Starter, 100 on Growth and 150 on Business.",
     introTitle: "Gemini drafts. You approve.",
     introDesc:
       "Product descriptions, Theme Editor suggestions, and dashboard AI chat all share the same rule: SoftuneBD never writes to your live store until you confirm.",
@@ -1512,7 +1512,7 @@ export const FEATURE_PAGES_BN: Record<string, FeatureData> = {
     titleEnd: "",
     description:
       "গুগল জেমিনি চালিত AI প্রোডাক্ট ডেসক্রিপশন ড্রাফট করে, থিম সাজেশন দেয় এবং ড্যাশবোর্ড ডেটা থেকে প্রশ্নের উত্তর দেয়। সব চেঞ্জ অ্যাপ্লাইয়ের আগে রিভিউ করার পূর্ণ স্বাধীনতা পাবেন।",
-    planNote: "সব প্ল্যানে AI অ্যাসিস্ট্যান্ট আছে: দিনে ফ্রিতে 10টি, Starter-এ 30টি, Growth-এ 100টি ও Business-এ 150টি রিকোয়েস্ট।",
+    planNote: "সব প্ল্যানে AI অ্যাসিস্ট্যান্ট আছে: দিনে ফ্রিতে 5টি, Starter-এ 30টি, Growth-এ 100টি ও Business-এ 150টি রিকোয়েস্ট।",
     introTitle: "জেমিনি ড্রাফট করবে, আপনি অ্যাপ্রুভ করবেন",
     introDesc:
       "প্রোডাক্ট ডেসক্রিপশন থেকে শুরু করে চ্যাটবট, আপনার অনুমতি ছাড়া AI কখনোই লাইভ স্টোরে সরাসরি কিছু সেভ করবে না।",
