@@ -931,7 +931,7 @@ export const DOC_ARTICLES: Record<string, DocArticleContent> = {
     "connecting-courier-partners",
     "Connect SoftuneBD Courier to Bangladesh delivery partners for order handoff - core (Included by Default), not a paid Advanced Features.",
     [
-      { type: "callout", content: "Free includes Steadfast, Starter adds eCourier, and Growth and Business add Pathao and RedX." },
+      { type: "callout", content: "Every paid plan can connect all the couriers we support." },
       {
         type: "p",
         content:
@@ -2360,7 +2360,7 @@ export const DOC_ARTICLES_BN: Record<string, DocArticleContent> = {
       "এক ক্লিকে পার্সেল বুকিং",
     ],
     body: [
-      { type: "callout", content: "ফ্রিতে Steadfast, Starter-এ সাথে eCourier, আর Growth ও Business-এ Pathao ও RedX।" },
+      { type: "callout", content: "সব পেইড প্ল্যানে আমাদের সাপোর্ট করা সব কুরিয়ার কানেক্ট করা যায়।" },
       {
         type: "p",
         content:

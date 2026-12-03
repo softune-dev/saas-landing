@@ -17,7 +17,6 @@ function row(en: string, bn: string, free: Cell, starter: Cell, growth: Cell, bu
 
 const unlimited = { en: "Unlimited", bn: "আনলিমিটেড" };
 const full = { en: "Full, with profit and export", bn: "সম্পূর্ণ, প্রফিট ও এক্সপোর্টসহ" };
-const allCouriers = { en: "Steadfast, Pathao, RedX, eCourier", bn: "Steadfast, Pathao, RedX, eCourier" };
 const every = (en: string, bn: string) => row(en, bn, true, true, true, true);
 const paid = (en: string, bn: string) => row(en, bn, false, true, true, true);
 
@@ -25,9 +24,9 @@ export const COMPARE_GROUPS: CompareGroup[] = [
   {
     title: { en: "Store limits", bn: "স্টোরের সীমা" },
     rows: [
-      row("Products", "প্রোডাক্ট", "10", "50", "500", unlimited),
+      row("Products", "প্রোডাক্ট", "10", "100", "500", unlimited),
       row("Orders a month", "মাসিক অর্ডার", "50", unlimited, unlimited, unlimited),
-      row("Media storage", "মিডিয়া স্টোরেজ", "100MB", "500MB", "2GB", "3GB"),
+      row("Media storage", "মিডিয়া স্টোরেজ", "100MB", "1GB", "2GB", "3GB"),
       every("0% commission on orders", "অর্ডারে 0% কমিশন"),
     ],
   },
@@ -81,7 +80,6 @@ export const COMPARE_GROUPS: CompareGroup[] = [
       every("Cash on Delivery and manual payments", "ক্যাশ অন ডেলিভারি ও ম্যানুয়াল পেমেন্ট"),
       every("Softune Pay", "Softune Pay"),
       paid("bKash, Nagad and SSLCommerz checkout", "bKash, Nagad ও SSLCommerz চেকআউট"),
-      row("Couriers", "কুরিয়ার", "Steadfast", "Steadfast, eCourier", allCouriers, allCouriers),
     ],
   },
   {

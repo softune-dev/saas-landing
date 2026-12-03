@@ -402,7 +402,7 @@ export const FEATURE_PAGES: Record<string, FeatureData> = {
     description:
       "Connect Steadfast, Pathao, RedX, and eCourier from SoftuneBD Couriers with your own merchant accounts. The same screen also lists Paperfly, Sundarban, Carrybee, SA Paribahan, and PandaGo.",
     heroImage: { light: "/feature/courier-l.webp", dark: "/feature/courier-d.webp" },
-    planNote: "Free includes Steadfast, Starter adds eCourier, and Growth and Business add Pathao and RedX.",
+    planNote: "Every paid plan can connect all the couriers we support.",
     introTitle: "Bangladesh couriers on one SoftuneBD screen",
     introDesc:
       "SoftuneBD does not use a shared SoftuneBD courier login. You connect your own credentials. Steadfast, Pathao, RedX, and eCourier can connect today; the rest of the roster lives on the same Couriers page.",
@@ -1722,7 +1722,7 @@ export const FEATURE_PAGES_BN: Record<string, FeatureData> = {
     description:
       "Steadfast, Pathao, RedX এবং eCourier আপনার নিজস্ব মার্চেন্ট অ্যাকাউন্ট দিয়ে সরাসরি কানেক্ট করুন। একই সাথে Paperfly, Sundarban, Carrybee ও অন্যান্য কুরিয়ার সুবিধা উপভোগ করুন।",
     heroImage: { light: "/feature/courier-l.webp", dark: "/feature/courier-d.webp" },
-    planNote: "ফ্রিতে Steadfast, Starter-এ সাথে eCourier, আর Growth ও Business-এ Pathao ও RedX।",
+    planNote: "সব পেইড প্ল্যানে আমাদের সাপোর্ট করা সব কুরিয়ার কানেক্ট করা যায়।",
     introTitle: "বাংলাদেশের সব জনপ্রিয় কুরিয়ার এক প্ল্যাটফর্মে",
     introDesc:
       "SoftuneBD কোনো শেয়ার্ড অ্যাকাউন্ট ব্যবহার করে না। আপনার নিজস্ব কুরিয়ার মার্চেন্ট আইডি ও কি দিয়ে সরাসরি কানেক্ট করতে পারবেন।",

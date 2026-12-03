@@ -37,8 +37,8 @@ function pricingText(l: Locale): string {
   const list = l === "bn" ? plansBn : plans;
   const lines = list.map((pl) => `• ${pl.name}: ${taka(pl.priceMonthly)}/${l === "bn" ? "মাস" : "month"} (${taka(pl.priceAnnually)}/${l === "bn" ? "মাস, বাৎসরিক; 3 ও 6 মাসেও ছাড় আছে" : "month billed yearly; 3 and 6 month discounts too"})`);
   return l === "bn"
-    ? `ফ্রি প্ল্যান (৳0): 10টি প্রোডাক্ট, মাসে 50টি অর্ডার, দিনে 5টি AI রিকোয়েস্ট, সক্রিয় থাকলে ফ্রি।\n\nপেইড প্ল্যান:\n${lines.join("\n")}\n\nপ্রোডাক্ট: Starter 50, Growth 500, Business আনলিমিটেড। কোনো কার্ড লাগবে না, অর্ডারে কমিশন 0%।`
-    : `Free plan (৳0): 10 products, 50 orders a month and 5 AI requests a day, free as long as you're active.\n\nPaid plans:\n${lines.join("\n")}\n\nProducts: Starter 50, Growth 500, Business unlimited. No card needed to start, and 0% commission on orders.`;
+    ? `ফ্রি প্ল্যান (৳0): 10টি প্রোডাক্ট, মাসে 50টি অর্ডার, দিনে 5টি AI রিকোয়েস্ট, সক্রিয় থাকলে ফ্রি।\n\nপেইড প্ল্যান:\n${lines.join("\n")}\n\nপ্রোডাক্ট: Starter 100, Growth 500, Business আনলিমিটেড। কোনো কার্ড লাগবে না, অর্ডারে কমিশন 0%।`
+    : `Free plan (৳0): 10 products, 50 orders a month and 5 AI requests a day, free as long as you're active.\n\nPaid plans:\n${lines.join("\n")}\n\nProducts: Starter 100, Growth 500, Business unlimited. No card needed to start, and 0% commission on orders.`;
 }
 
 const TOPICS: Topic[] = [

@@ -65,7 +65,7 @@ export const faqData: FaqItem[] = [
   {
     category: "Integrations",
     q: "What courier services are integrated with SoftuneBD?",
-    a: "You connect your own merchant accounts. Free includes Steadfast, Starter adds eCourier, and Growth and Business add Pathao and RedX. Parcels can be booked from your dashboard with Steadfast. The Couriers screen also lists Paperfly, Sundarban, Carrybee, SA Paribahan and PandaGo.",
+    a: "You connect your own merchant accounts. Every paid plan can connect all the couriers we support. Parcels can be booked from your dashboard with Steadfast. The Couriers screen also lists Paperfly, Sundarban, Carrybee, SA Paribahan and PandaGo.",
   },
   {
     category: "Billing",
@@ -163,7 +163,7 @@ export const faqDataBn: FaqItem[] = [
   {
     category: "Integrations",
     q: "SoftuneBD-এ কোন কোন কুরিয়ার ইন্টিগ্রেটেড আছে?",
-    a: "নিজের মার্চেন্ট অ্যাকাউন্ট কানেক্ট করবেন। ফ্রিতে Steadfast, Starter-এ সাথে eCourier, আর Growth ও Business-এ Pathao ও RedX। ড্যাশবোর্ড থেকে Steadfast-এ পার্সেল বুক করা যায়।",
+    a: "নিজের মার্চেন্ট অ্যাকাউন্ট কানেক্ট করবেন। সব পেইড প্ল্যানে আমাদের সাপোর্ট করা সব কুরিয়ার কানেক্ট করা যায়। ড্যাশবোর্ড থেকে Steadfast-এ পার্সেল বুক করা যায়।",
   },
   {
     category: "Billing",
