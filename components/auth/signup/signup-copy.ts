@@ -1,7 +1,7 @@
 import type { TemplateKey } from "../trial-theme-step";
 
 export type Locale = "en" | "bn";
-export type ShopStage = "shop" | "category" | "contact" | "social" | "district" | "design";
+export type ShopStage = "shop" | "category" | "contact" | "phonecode" | "social" | "district" | "design";
 export type StepId = "account" | "password" | "verify" | ShopStage | "build";
 
 export function t(locale: Locale, en: string, bn: string) {
@@ -95,7 +95,7 @@ export const CATEGORIES: { value: string; label: Record<Locale, string> }[] = [
 
 /** How full the progress bar is on each screen. */
 export const PROGRESS: Record<StepId, number> = {
-  account: 8, password: 18, verify: 28, shop: 40, category: 52, contact: 64, social: 74, district: 84, design: 92, build: 100,
+  account: 8, password: 18, verify: 28, shop: 40, category: 52, contact: 64, phonecode: 68, social: 74, district: 84, design: 92, build: 100,
 };
 
 /** The desktop photo for each screen (/public/signup, 4:5). */
@@ -106,6 +106,7 @@ export const SIDE_IMAGE: Record<StepId, string> = {
   shop: "/signup/business.webp",
   category: "/signup/business.webp",
   contact: "/signup/business.webp",
+  phonecode: "/signup/verify.webp",
   social: "/signup/business.webp",
   district: "/signup/business.webp",
   design: "/signup/business.webp",

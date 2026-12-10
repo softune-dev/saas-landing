@@ -28,6 +28,7 @@ import { BuildStep } from "./build-step";
 import { DesignStep } from "./design-step";
 import { DistrictStep } from "./district-step";
 import { ContactStep, SocialStep } from "./contact-steps";
+import { usePhoneCode } from "./use-phone-code";
 import { CategoryStep, ShopStep } from "./shop-steps";
 import { DEMO_LOOKS, EMPTY_BUSINESS, t, type Business, type Locale, type ShopStage, type StepId } from "./signup-copy";
 import { SignupShell } from "./signup-ui";
@@ -135,6 +136,8 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const afterPhone = useRef<ShopStage>("social");
+  const phone = usePhoneCode(signupToken, (err, fallback) => setError(errText(err, fallback)));
   const [pending, setPending] = useState<Promise<TrialTokensOut> | null>(null);
 
   const previewComplete = useCallback(() => {
@@ -336,7 +339,7 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
     }
     setBusy(true);
     try {
-      await updateTrialDetails({
+      const saved = await updateTrialDetails({
         signup_token: signupToken,
         shop_name: business.shopName.trim(),
         phone: business.phone,
@@ -348,7 +351,15 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
         youtube: business.youtube.trim() || undefined,
         district: business.district || undefined,
       });
-      goTo(next);
+      // The server texts the number it just saved. A code that could not be
+      // sent (too many, provider down) is shown here, on the screen with the number.
+      if (saved.phone_code_required && !saved.phone_verified) {
+        await phone.send();
+        afterPhone.current = next;
+        goTo("phonecode");
+      } else {
+        goTo(next);
+      }
     } catch (err) {
       setError(errText(err, L("Couldn't save your details.", "আপনার তথ্য সেভ করা যায়নি।")));
     } finally {
@@ -379,6 +390,8 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
 
   if (checking) return null;
 
+  const submitPhone = (code: string) =>
+    phone.submit(code, () => goTo(afterPhone.current), L("That code didn't work.", "কোডটি কাজ করেনি।"));
   const patchBusiness = (patch: Partial<Business>) => setBusiness((b) => ({ ...b, ...patch }));
 
   const back: Partial<Record<StepId, () => void>> = {
@@ -388,6 +401,7 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
     },
     category: () => goTo("shop"),
     contact: () => goTo("category"),
+    phonecode: () => goTo("contact"),
     social: () => goTo("contact"),
     district: () => goTo("social"),
     design: () => goTo("district"),
@@ -453,6 +467,31 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
         <CategoryStep locale={locale} value={business} onChange={patchBusiness} onNext={() => goTo("contact")} />
       ) : step === "contact" ? (
         <ContactStep locale={locale} value={business} busy={busy} error={error} onChange={patchBusiness} onNext={() => void saveDetails("social")} />
+      ) : step === "phonecode" ? (
+        <VerifyStep
+          locale={locale}
+          title={L("Check your phone", "আপনার ফোন দেখুন")}
+          email={business.phone}
+          changeLabel={L("Change number", "নম্বর বদলান")}
+          digits={phone.digits}
+          busy={phone.busy}
+          resending={phone.resending}
+          resent={phone.resent}
+          error={error}
+          onDigits={(next) => {
+            phone.setDigits(next);
+            if (next.join("").length === OTP_LENGTH) void submitPhone(next.join(""));
+          }}
+          onSubmit={(e) => {
+            e.preventDefault();
+            void submitPhone(phone.digits.join(""));
+          }}
+          onResend={() => {
+            setError(null);
+            void phone.resend(L("Couldn't send the code.", "কোড পাঠানো যায়নি।"));
+          }}
+          onChangeEmail={() => goTo("contact")}
+        />
       ) : step === "social" ? (
         <SocialStep locale={locale} value={business} onChange={patchBusiness} onNext={() => goTo("district")} />
       ) : step === "district" ? (

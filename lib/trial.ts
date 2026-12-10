@@ -18,6 +18,10 @@ const SIGNUP_TOKEN_KEY = "softune.trial.signupToken";
 export type TrialSignupTokenOut = {
   signup_token: string;
   email_verified: boolean;
+  /** Only set by /trial/details: show the SMS code step, unless the number
+   * was already proved (the same number kept after going back). */
+  phone_code_required?: boolean;
+  phone_verified?: boolean;
 };
 
 export type TrialTokensOut = {
@@ -121,6 +125,21 @@ export async function verifyTrialOtp(
   otp: string,
 ): Promise<TrialSignupTokenOut> {
   return request<TrialSignupTokenOut>("/trial/verify-otp", {
+    method: "POST",
+    body: JSON.stringify({ signup_token: signupToken, otp }),
+  });
+}
+
+/** Texts a 6-digit code to the mobile number saved with the details. */
+export async function sendPhoneCode(signupToken: string): Promise<void> {
+  await request<{ sent: boolean }>("/trial/phone/send", {
+    method: "POST",
+    body: JSON.stringify({ signup_token: signupToken }),
+  });
+}
+
+export async function verifyPhoneCode(signupToken: string, otp: string): Promise<void> {
+  await request<{ phone_verified: boolean }>("/trial/phone/verify", {
     method: "POST",
     body: JSON.stringify({ signup_token: signupToken, otp }),
   });

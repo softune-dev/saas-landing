@@ -156,9 +156,14 @@ export function VerifyStep({
   onSubmit,
   onResend,
   onChangeEmail,
+  title,
+  changeLabel,
 }: {
   locale: Locale;
+  /** The address (or, for the SMS step, the mobile number) the code went to. */
   email: string;
+  title?: string;
+  changeLabel?: string;
   digits: string[];
   busy: boolean;
   resending: boolean;
@@ -172,7 +177,7 @@ export function VerifyStep({
   const L = (en: string, bn: string) => t(locale, en, bn);
   return (
     <form onSubmit={onSubmit} className="flex flex-col items-center gap-5 text-center">
-      <Heading title={L("Enter the code", "কোডটি দিন")} sub={<span className="break-all">{email}</span>} />
+      <Heading title={title ?? L("Enter the code", "কোডটি দিন")} sub={<span className="break-all">{email}</span>} />
       <div className="mt-2 flex w-full justify-center">
         <OtpBoxes value={digits} onChange={onDigits} disabled={busy} />
       </div>
@@ -186,7 +191,7 @@ export function VerifyStep({
         </button>
         <span aria-hidden className="h-4 w-px bg-line" />
         <button type="button" onClick={onChangeEmail} disabled={busy} className="text-muted hover:underline">
-          {L("Change email", "ইমেইল বদলান")}
+          {changeLabel ?? L("Change email", "ইমেইল বদলান")}
         </button>
       </div>
     </form>
