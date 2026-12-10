@@ -78,6 +78,26 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
   const [userMode, setUserMode] = useState(false);
   const [userText, setUserText] = useState("");
   const [visible, setVisible] = useState(true);
+  // The WebGL glow starts only once the page has loaded and gone idle. It is drawn
+  // on top of an identical static gradient, so nothing visibly changes, but the
+  // shader no longer competes with the headline and screenshots for the main
+  // thread (PageSpeed measured 13 s of unattributed work, mostly this canvas).
+  // Data Saver users keep the static gradient.
+  const [glow, setGlow] = useState(false);
+  useEffect(() => {
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saveData) return;
+    let timer = 0;
+    const start = () => {
+      timer = window.setTimeout(() => setGlow(true), 1200);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      window.clearTimeout(timer);
+    };
+  }, []);
   // A reference image the visitor can attach for the AI (kept in the browser only).
   const [refImage, setRefImage] = useState<{ url: string; name: string } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -156,18 +176,20 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
         {/* The static gradient is what shows before the canvas script loads, and intro={false}
             makes the canvas start in its settled state, so the glow is never seen "rising in". */}
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10" style={{ background: "linear-gradient(180deg, #09080b 0%, #09080b 32%, #0f0909 50%, #22100a 68%, #6b2a12 86%, #c2511f 100%)" }}>
-          <Grainient
-            colors={["#09080b", "#09080b", "#0f0909", "#22100a", "#6b2a12", "#c2511f"]}
-            angle={180}
-            flow={0.6}
-            silk={0.2}
-            grainAmount={0.06}
-            saturation={0.9}
-            interactive={false}
-            clickSwirl={false}
-            intro={false}
-            className="absolute inset-0"
-          />
+          {glow && (
+            <Grainient
+              colors={["#09080b", "#09080b", "#0f0909", "#22100a", "#6b2a12", "#c2511f"]}
+              angle={180}
+              flow={0.6}
+              silk={0.2}
+              grainAmount={0.06}
+              saturation={0.9}
+              interactive={false}
+              clickSwirl={false}
+              intro={false}
+              className="absolute inset-0"
+            />
+          )}
         </div>
 
         {/* The first screen: everything down to the trial note fills the viewport
