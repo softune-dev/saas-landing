@@ -73,22 +73,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   };
 
-  const blogEntries: MetadataRoute.Sitemap = BLOG_POSTS.flatMap((post) => [
-    {
-      url: `${SITE_URL}/blog/${post.slug}`,
+  // A Bangla article is written once and served at both /blog/x and /bn/blog/x,
+  // but its canonical is the /bn one (app/blog/[slug]/page.tsx). Submitting the
+  // English-path copy too tells Google two different things about the same page,
+  // so Bangla articles list only their canonical /bn URL.
+  const blogEntries: MetadataRoute.Sitemap = BLOG_POSTS.flatMap((post) => {
+    const base = {
       lastModified: parsePostDate(post.date),
       changeFrequency: "monthly" as const,
       priority: 0.6,
       ...(post.image ? { images: [`${SITE_URL}${post.image}`] } : {}),
-    },
-    {
-      url: `${SITE_URL}/bn/blog/${post.slug}`,
-      lastModified: parsePostDate(post.date),
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-      ...(post.image ? { images: [`${SITE_URL}${post.image}`] } : {}),
-    },
-  ]);
+    };
+    const bn = { url: `${SITE_URL}/bn/blog/${post.slug}`, ...base };
+    if (post.lang === "bn") return [bn];
+    return [{ url: `${SITE_URL}/blog/${post.slug}`, ...base }, bn];
+  });
 
   const featureEntries: MetadataRoute.Sitemap = Object.keys(FEATURE_PAGES).flatMap(
     (slug) => [

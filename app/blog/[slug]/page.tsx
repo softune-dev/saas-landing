@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const parsedDate = new Date(article.date);
   const publishedTime = Number.isNaN(parsedDate.getTime()) ? undefined : parsedDate.toISOString();
   return pageSeo({
-    title: article.title,
-    description: article.desc,
+    title: article.seoTitle ?? article.title,
+    description: article.seoDesc ?? article.desc,
     path: `/blog/${slug}`,
     image: article.image,
     imageAlt: article.title,
