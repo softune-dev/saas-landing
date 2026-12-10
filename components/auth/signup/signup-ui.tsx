@@ -95,9 +95,9 @@ export function SignupShell({
           )}
           <a href={home} className="justify-self-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-dark.png" alt="SoftuneBD" className="h-7 w-auto dark:hidden" />
+            <img src="/logo-dark-sm.png" alt="SoftuneBD" className="h-7 w-auto dark:hidden" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-white.png" alt="SoftuneBD" className="hidden h-7 w-auto dark:block" />
+            <img src="/logo-white-sm.png" alt="SoftuneBD" className="hidden h-7 w-auto dark:block" />
           </a>
           <a href={home} aria-label={L("Close", "বন্ধ করুন")} className={roundButton}>
             <X className="size-5" />

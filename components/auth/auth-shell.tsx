@@ -70,7 +70,7 @@ export function AuthShell({
               <a href="/" className="shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/logo-icon.png"
+                  src="/logo-icon-sm.png"
                   alt="SoftuneBD"
                   className="h-10 w-auto object-contain object-left sm:h-11"
                 />

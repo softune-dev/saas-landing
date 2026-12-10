@@ -179,7 +179,7 @@ export function PaymentsVisual() {
         ))}
         <span className={`relative size-[92px] ${CIRCLE} !shadow-[0_0_28px_4px_rgba(255,140,70,0.55)]`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-icon.png" alt="" className="h-[50px] w-auto" />
+          <img src="/logo-icon-sm.png" alt="" className="h-[50px] w-auto" />
         </span>
       </div>
 

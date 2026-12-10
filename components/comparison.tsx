@@ -173,7 +173,7 @@ export function Comparison({ locale = "en" }: { locale?: "en" | "bn" }) {
                 <img
                   loading="lazy"
                   decoding="async"
-                  src="/logo-white.png"
+                  src="/logo-white-sm.png"
                   alt="SoftuneBD"
                   className="h-10 w-auto object-contain sm:h-12"
                 />
