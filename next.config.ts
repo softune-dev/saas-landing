@@ -5,6 +5,10 @@ const DASHBOARD_URL = (
 ).replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
+  // Self-hosted: "standalone" emits a minimal server (server.js plus only the
+  // node_modules it traces), so the Docker image is a few hundred MB instead
+  // of shipping the whole dependency tree.
+  output: "standalone",
   async redirects() {
     return [
       {

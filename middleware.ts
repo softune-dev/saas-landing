@@ -8,11 +8,17 @@ import { hasBnStaticRoute } from "@/lib/seo";
  * header would bounce a Bangladesh visitor straight back to Bangla. */
 const LANG_COOKIE = "softunebd_lang";
 
-/** Bangladesh by IP (Vercel sets x-vercel-ip-country on every request), or a
+/** Bangladesh by IP (Cloudflare sets cf-ipcountry on proxied requests; the
+ * x-vercel-ip-country check is kept so a Vercel preview still behaves), or a
  * browser whose FIRST language choice is Bangla — not merely one that lists
  * it somewhere, so an English-primary browser isn't redirected. */
 function prefersBangla(request: NextRequest): boolean {
-  if (request.headers.get("x-vercel-ip-country") === "BD") return true;
+  if (
+    request.headers.get("cf-ipcountry") === "BD" ||
+    request.headers.get("x-vercel-ip-country") === "BD"
+  ) {
+    return true;
+  }
   const primary =
     request.headers.get("accept-language")?.split(",")[0]?.trim().toLowerCase() ?? "";
   return primary.startsWith("bn");
