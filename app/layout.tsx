@@ -173,13 +173,13 @@ export default async function RootLayout({
         <ThemeProvider>{children}</ThemeProvider>
         <MetaEvents />
         <ChatWidget />
-        {/* Umami (replaces Vercel Analytics + Speed Insights, which only work on
-            Vercel). Plain script tag on purpose: defer keeps it off the critical
+        {/* Self-hosted Umami (analytics.softunebd.com, our own server; replaces
+            Vercel Analytics + Speed Insights, which only work on Vercel). Plain script tag on purpose: defer keeps it off the critical
             path, and the tracker is ~2 KB. */}
         <script
           defer
-          src="https://cloud.umami.is/script.js"
-          data-website-id="ac4875ff-428b-437b-ac88-948574c65e8b"
+          src="https://analytics.softunebd.com/script.js"
+          data-website-id="54abcf28-c2c6-48a7-b5d4-4163beb40827"
         />
       </body>
     </html>
