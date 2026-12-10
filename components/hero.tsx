@@ -187,6 +187,10 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
               interactive={false}
               clickSwirl={false}
               intro={false}
+              // A soft gradient needs no more than half the pixels. Profiling showed this
+              // canvas was the single biggest main-thread cost on the home page (blocking
+              // time 1.3-2.6 s with it, 0.6 s without), and its cost scales with pixel count.
+              dpr={0.5}
               className="absolute inset-0"
             />
           )}

@@ -575,6 +575,13 @@ const Grainient = ({
     const frame = (now: number) => {
       raf = 0;
       if (!visible || document.hidden) return;
+      // Cap at ~30 fps. The gradient drifts slowly, so 60 fps is invisible here, but every
+      // draw() is GPU work that can block the main thread (on weak or GPU-less devices it
+      // dominated the home page's blocking time). Skipped frames just wait for the next tick.
+      if (last && now - last < 30) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const s = settingsRef.current;
       const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60;
       last = now;
