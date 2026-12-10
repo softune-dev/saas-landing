@@ -1,6 +1,5 @@
 "use client";
 
-import { track } from "@vercel/analytics";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { useToast } from "@/components/ui/toast";
 import { RecaptchaChallengeRequiredError, isPassword422 } from "@/lib/api";
@@ -82,7 +81,9 @@ function handoffToDashboard(access: string, refresh: string, user: MetaUserData)
     ...user,
     externalId: userIdFromAccessToken(access),
   });
-  track("trial_signup");
+  // Umami custom event; the tracker script defines window.umami, and the
+  // optional call keeps signup working if an ad blocker stopped it loading.
+  (window as unknown as { umami?: { track: (e: string) => void } }).umami?.track("trial_signup");
   try {
     localStorage.removeItem(DRAFT_KEY);
   } catch {}

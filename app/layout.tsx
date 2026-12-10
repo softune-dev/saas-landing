@@ -4,8 +4,6 @@ import { headers } from "next/headers";
 import { Instrument_Serif, Manrope, DM_Sans, Plus_Jakarta_Sans, Niconne, Noto_Sans_Bengali } from "next/font/google";
 import { Analytics, AnalyticsNoscript } from "@/components/analytics";
 import { MetaEvents } from "@/components/meta-events";
-import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { StructuredData } from "@/components/structured-data";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
@@ -175,8 +173,14 @@ export default async function RootLayout({
         <ThemeProvider>{children}</ThemeProvider>
         <MetaEvents />
         <ChatWidget />
-        <VercelAnalytics />
-        <SpeedInsights />
+        {/* Umami (replaces Vercel Analytics + Speed Insights, which only work on
+            Vercel). Plain script tag on purpose: defer keeps it off the critical
+            path, and the tracker is ~2 KB. */}
+        <script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="ac4875ff-428b-437b-ac88-948574c65e8b"
+        />
       </body>
     </html>
   );
