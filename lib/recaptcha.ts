@@ -5,6 +5,8 @@
  * itself, which is what replaces the old fake "I am human" checkbox that
  * always passed. Mirrors dashboard/lib/recaptcha.ts's v2 half.
  */
+import { getTurnstileToken, hasTurnstile } from "./turnstile";
+
 declare global {
   interface Window {
     grecaptcha?: {
@@ -52,6 +54,10 @@ function loadScript(): Promise<void> {
 
 /** v3 token for lead signup. Blank when unconfigured — backend skips. */
 export async function getRecaptchaToken(action: string): Promise<string> {
+  // Platform forms use Cloudflare Turnstile once its site key is built in;
+  // the token goes in the same request field and the backend (app/captcha.py)
+  // checks it with whichever service its secret key selects.
+  if (hasTurnstile) return getTurnstileToken(action);
   if (!SITE_KEY) return "";
   try {
     await loadScript();
