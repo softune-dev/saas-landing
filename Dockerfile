@@ -20,7 +20,10 @@ ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
     NODE_OPTIONS=--max-old-space-size=2048
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+# next/font/google downloads the fonts during the build, and that step fails now
+# and then (a Google hiccup, or a Turbopack race with many fonts), then passes
+# on the next try. Retrying keeps one bad moment from blocking a deploy.
+RUN npm run build || npm run build || npm run build
 
 FROM node:22-slim AS run
 WORKDIR /app
