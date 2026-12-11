@@ -8,14 +8,15 @@ import { RecaptchaV2Fallback, type RecaptchaV2FallbackHandle } from "../recaptch
 import type { Account } from "./account-steps";
 import { OptionPicker } from "./signup-controls";
 import { CATEGORIES, slugPreview, t, type Business, type Locale } from "./signup-copy";
-import { ErrorBox, Heading, LabeledInput, PrimaryButton } from "./signup-ui";
+import { ErrorBox, Heading, LabeledInput, PrimaryButton, bareInputClass, boxClass } from "./signup-ui";
+import { SOCIAL_NETWORKS } from "./social-logos";
 
-const SOCIALS = [
-  { key: "facebook", name: "Facebook" },
-  { key: "instagram", name: "Instagram" },
-  { key: "tiktok", name: "TikTok" },
-  { key: "youtube", name: "YouTube" },
-] as const;
+const SOCIAL_HINT = { facebook: "facebook.com/yourpage", instagram: "@yourhandle", tiktok: "@yourhandle", youtube: "youtube.com/@yourchannel" } as const;
+
+/** Small caption that groups the fields below it. */
+function Group({ children }: { children: string }) {
+  return <p className="mt-1 border-b border-line pb-1.5 text-[11px] font-semibold tracking-[0.08em] text-muted-soft uppercase">{children}</p>;
+}
 
 /** Everything about the person and the shop, on one screen, right after the
  * email. Submitting creates the pending account (which sends the email code).
@@ -57,16 +58,18 @@ export function DetailsStep({
   const L = (en: string, bn: string) => t(locale, en, bn);
   const slug = slugPreview(business.shopName);
   // Open from the start only if a returning visitor already filled one in.
-  const [socialsOpen, setSocialsOpen] = useState(() => SOCIALS.some((s) => business[s.key].trim()));
+  const [socialsOpen, setSocialsOpen] = useState(() => SOCIAL_NETWORKS.some((s) => business[s.key].trim()));
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4">
+    <form onSubmit={onSubmit} className="flex flex-col gap-3.5">
       <div className="mb-1">
         <Heading title={L("Set up your store", "আপনার স্টোর সেট আপ করুন")} sub={<span className="break-all">{account.email}</span>} />
       </div>
 
+      <Group>{L("Account", "একাউন্ট")}</Group>
       <LabeledInput
         label={L("Your name", "আপনার নাম")}
+        placeholder={L("Rahim Uddin", "রহিম উদ্দিন")}
         required
         autoFocus
         autoComplete="name"
@@ -77,6 +80,7 @@ export function DetailsStep({
       <div className="flex flex-col gap-2">
         <LabeledInput
           label={L("Password", "পাসওয়ার্ড")}
+          placeholder={L("At least 8 characters", "কমপক্ষে ৮ অক্ষর")}
           type={showPassword ? "text" : "password"}
           required
           minLength={8}
@@ -97,9 +101,11 @@ export function DetailsStep({
         <PasswordStrength password={account.password} locale={locale} />
       </div>
 
+      <Group>{L("Your shop", "আপনার দোকান")}</Group>
       <div className="flex flex-col gap-2">
         <LabeledInput
           label={L("Shop name", "দোকানের নাম")}
+          placeholder={L("Elara Fashion House", "এলারা ফ্যাশন হাউস")}
           required
           maxLength={120}
           autoComplete="organization"
@@ -116,33 +122,47 @@ export function DetailsStep({
       <OptionPicker
         id="signup-category"
         label={L("What do you sell?", "আপনি কী বিক্রি করেন?")}
+        placeholder={L("Choose a category", "ক্যাটাগরি বাছুন")}
         value={business.category}
         options={CATEGORIES.map((c) => ({ value: c.value, label: c.label[locale] }))}
         onChange={(category) => onBusiness({ category })}
       />
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-3">
         <button
           type="button"
           aria-expanded={socialsOpen}
           onClick={() => setSocialsOpen((v) => !v)}
-          className="flex items-center gap-1.5 self-start text-[13px] font-semibold text-ink hover:underline"
+          className="flex w-full items-center gap-2 rounded-lg py-1 text-left text-[13px] font-medium text-ink"
         >
           {L("Social links", "সোশ্যাল লিংক")}
           <span className="font-normal text-muted">{L("Optional", "ঐচ্ছিক")}</span>
+          <span aria-hidden className="ml-auto flex items-center gap-1.5">
+            {SOCIAL_NETWORKS.map(({ key, Logo }) => (
+              <span key={key} className="relative size-4">
+                <Logo />
+              </span>
+            ))}
+          </span>
           <ChevronDown aria-hidden className={`size-4 text-muted transition-transform ${socialsOpen ? "rotate-180" : ""}`} />
         </button>
         {socialsOpen
-          ? SOCIALS.map((s) => (
-              <LabeledInput
-                key={s.key}
-                label={s.name}
-                maxLength={200}
-                autoCapitalize="none"
-                spellCheck={false}
-                value={business[s.key]}
-                onChange={(e) => onBusiness({ [s.key]: e.target.value })}
-              />
+          ? SOCIAL_NETWORKS.map(({ key, name, Logo }) => (
+              <div key={key} className={boxClass}>
+                <span aria-hidden className="relative size-5 shrink-0">
+                  <Logo />
+                </span>
+                <input
+                  aria-label={name}
+                  maxLength={200}
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  placeholder={SOCIAL_HINT[key]}
+                  value={business[key]}
+                  onChange={(e) => onBusiness({ [key]: e.target.value })}
+                  className={bareInputClass}
+                />
+              </div>
             ))
           : null}
       </div>

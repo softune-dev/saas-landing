@@ -164,10 +164,12 @@ export function OptionPicker({
   label,
   value,
   options,
+  placeholder,
   onChange,
 }: {
   id: string;
   label: string;
+  placeholder?: string;
   value: string;
   options: { value: string; label: string }[];
   onChange: (v: string) => void;
@@ -218,9 +220,9 @@ export function OptionPicker({
               if (options[cursor]) choose(options[cursor]!.value);
             } else if (e.key === "Escape") setOpen(false);
           }}
-          className={`${boxClass} text-left focus-visible:border-ink focus-visible:outline-none`}
+          className={`${boxClass} text-left focus-visible:border-brand focus-visible:outline-none`}
         >
-          <span className="flex-1 truncate text-[15px] text-ink">{current?.label ?? ""}</span>
+          <span className={`flex-1 truncate text-base ${current ? "text-ink" : "text-muted-soft"}`}>{current?.label ?? placeholder ?? ""}</span>
           <ChevronDown aria-hidden className={`size-4 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`} />
         </button>
         <AnimatePresence>

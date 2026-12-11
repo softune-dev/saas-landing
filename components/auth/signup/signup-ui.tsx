@@ -5,10 +5,11 @@ import { ChevronLeft, X } from "lucide-react";
 import { useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
 import { PROGRESS, SIDE_IMAGE, t, type Locale, type StepId } from "./signup-copy";
 
-/** One plain field shape everywhere: a thin border that turns solid on focus.
- * 16px text, so iOS Safari doesn't zoom in. */
+/** One field shape everywhere: a soft filled box with a hairline border; on
+ * focus the border turns brand-coloured with a faint halo. 16px text, so iOS
+ * Safari doesn't zoom in. */
 export const boxClass =
-  "flex h-[52px] w-full items-center gap-3 rounded-lg border border-line bg-surface px-4 transition-[border-color,box-shadow] focus-within:border-ink focus-within:shadow-[0_0_0_1px_var(--ink)]";
+  "flex h-11 w-full items-center gap-3 rounded-lg border border-line bg-search-bg px-3.5 transition-[border-color,box-shadow,background-color] focus-within:border-brand focus-within:bg-surface focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--brand)_16%,transparent)]";
 
 export const bareInputClass = "h-full w-full min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted-soft";
 
@@ -22,7 +23,7 @@ export function PrimaryButton({ busy, children, ...props }: ButtonHTMLAttributes
       type="submit"
       {...props}
       disabled={busy || props.disabled}
-      className="flex h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-brand px-7 text-base font-bold text-white transition-[filter,transform] hover:brightness-95 focus-visible:ring-4 focus-visible:ring-brand/30 focus-visible:outline-none active:scale-[0.99] disabled:pointer-events-none disabled:opacity-40"
+      className="flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-brand px-7 text-base font-bold text-white transition-[filter,transform] hover:brightness-95 focus-visible:ring-4 focus-visible:ring-brand/30 focus-visible:outline-none active:scale-[0.99] disabled:pointer-events-none disabled:opacity-40"
     >
       {busy ? <Spinner /> : null}
       {children}
@@ -46,7 +47,7 @@ export function TextInput({ label, trailing, ...props }: InputHTMLAttributes<HTM
 export function Field({ label, optional, htmlFor, children }: { label: string; optional?: string; htmlFor?: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-[13px] font-semibold text-ink">
+      <label htmlFor={htmlFor} className="text-[13px] font-medium text-ink">
         {label}
         {optional ? <span className="ml-1.5 font-normal text-muted">{optional}</span> : null}
       </label>
