@@ -22,13 +22,12 @@ import { OTP_LENGTH, emptyOtpDigits } from "../otp-boxes";
 import { missingPasswordBits } from "../password-strength";
 import type { RecaptchaV2FallbackHandle } from "../recaptcha-v2-fallback";
 import { resetHandoffGuard, useTrialBuild } from "../use-trial-build";
-import { EmailStep, PasswordStep, VerifyStep, type Account } from "./account-steps";
+import { EmailStep, VerifyStep, type Account } from "./account-steps";
 import { BuildStep } from "./build-step";
 import { DesignStep } from "./design-step";
-import { DistrictStep } from "./district-step";
-import { ContactStep, SocialStep } from "./contact-steps";
+import { ContactStep } from "./contact-steps";
+import { DetailsStep } from "./details-step";
 import { usePhoneCode } from "./use-phone-code";
-import { CategoryStep, ShopStep } from "./shop-steps";
 import { DEMO_LOOKS, EMPTY_BUSINESS, t, type Business, type Locale, type ShopStage, type StepId } from "./signup-copy";
 import { SignupShell } from "./signup-ui";
 
@@ -120,8 +119,8 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
 
   const [checking, setChecking] = useState(true);
   const [business, setBusiness] = useState<Business>(EMPTY_BUSINESS);
-  const [stage, setStage] = useState<ShopStage>("shop");
-  const [accountStage, setAccountStage] = useState<"account" | "password">("account");
+  const [stage, setStage] = useState<ShopStage>("contact");
+  const [accountStage, setAccountStage] = useState<"account" | "details">("account");
   const [account, setAccount] = useState<Account>({ fullName: "", email: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [needsChallenge, setNeedsChallenge] = useState(false);
@@ -137,7 +136,7 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const afterPhone = useRef<ShopStage>("social");
+  const afterPhone = useRef<ShopStage>("design");
   const phone = usePhoneCode(signupToken, (err, fallback) => setError(errText(err, fallback)));
   const [pending, setPending] = useState<Promise<TrialTokensOut> | null>(null);
 
@@ -154,7 +153,7 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
     setVerified(false);
     setDigits(emptyOtpDigits());
     submittingRef.current = false;
-    setStage("shop");
+    setStage("contact");
     setAccountStage("account");
   }, [locale, toast]);
 
@@ -331,7 +330,7 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
   }
 
   /** Saved at the phone screen, so a number the server rejects is shown
-   * there, and again after the optional screens. */
+   * there. Sends everything from the details screen along with it. */
   async function saveDetails(next: ShopStage) {
     setError(null);
     if (isPreview) {
@@ -396,16 +395,12 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
   const patchBusiness = (patch: Partial<Business>) => setBusiness((b) => ({ ...b, ...patch }));
 
   const back: Partial<Record<StepId, () => void>> = {
-    password: () => {
+    details: () => {
       setError(null);
       setAccountStage("account");
     },
-    category: () => goTo("shop"),
-    contact: () => goTo("category"),
     phonecode: () => goTo("contact"),
-    social: () => goTo("contact"),
-    district: () => goTo("social"),
-    design: () => goTo("district"),
+    design: () => goTo("contact"),
   };
 
   return (
@@ -420,13 +415,14 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
           onGoogle={handleGoogle}
           onNext={() => {
             setError(null);
-            setAccountStage("password");
+            setAccountStage("details");
           }}
         />
-      ) : step === "password" ? (
-        <PasswordStep
+      ) : step === "details" ? (
+        <DetailsStep
           locale={locale}
-          value={account}
+          account={account}
+          business={business}
           busy={busy}
           error={error}
           showPassword={showPassword}
@@ -434,7 +430,8 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
           hasV2Fallback={hasV2Fallback}
           v2Token={v2Token}
           v2Ref={v2Ref}
-          onChange={editAccount}
+          onAccount={editAccount}
+          onBusiness={patchBusiness}
           onTogglePassword={() => setShowPassword((v) => !v)}
           onV2Verify={setV2Token}
           onSubmit={handleAccount}
@@ -462,12 +459,8 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
             setAccountStage("account");
           }}
         />
-      ) : step === "shop" ? (
-        <ShopStep locale={locale} value={business} onChange={patchBusiness} onNext={() => goTo("category")} />
-      ) : step === "category" ? (
-        <CategoryStep locale={locale} value={business} onChange={patchBusiness} onNext={() => goTo("contact")} />
       ) : step === "contact" ? (
-        <ContactStep locale={locale} value={business} busy={busy} error={error} onChange={patchBusiness} onNext={() => void saveDetails("social")} />
+        <ContactStep locale={locale} value={business} busy={busy} error={error} onChange={patchBusiness} onNext={() => void saveDetails("design")} />
       ) : step === "phonecode" ? (
         <VerifyStep
           locale={locale}
@@ -493,10 +486,6 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
           }}
           onChangeEmail={() => goTo("contact")}
         />
-      ) : step === "social" ? (
-        <SocialStep locale={locale} value={business} onChange={patchBusiness} onNext={() => goTo("district")} />
-      ) : step === "district" ? (
-        <DistrictStep locale={locale} value={business} busy={busy} error={error} onChange={patchBusiness} onNext={() => void saveDetails("design")} />
       ) : step === "design" ? (
         <DesignStep
           locale={locale}

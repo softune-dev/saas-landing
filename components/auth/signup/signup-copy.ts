@@ -1,8 +1,8 @@
 import type { TemplateKey } from "../trial-theme-step";
 
 export type Locale = "en" | "bn";
-export type ShopStage = "shop" | "category" | "contact" | "phonecode" | "social" | "district" | "design";
-export type StepId = "account" | "password" | "verify" | ShopStage | "build";
+export type ShopStage = "contact" | "phonecode" | "design";
+export type StepId = "account" | "details" | "verify" | ShopStage | "build";
 
 export function t(locale: Locale, en: string, bn: string) {
   return locale === "bn" ? bn : en;
@@ -74,8 +74,8 @@ export const SUGGESTED_DEMOS: Record<string, string[]> = {
   sports: ["stride"],
 };
 
-/** The picture cards: short names, one image each in /public/signup/categories.
- * `value` is what the store saves (same values as the dashboard's list). */
+/** The category list: short names. `value` is what the store saves (same
+ * values as the dashboard's list). */
 export const CATEGORIES: { value: string; label: Record<Locale, string> }[] = [
   { value: "fashion", label: { en: "Fashion", bn: "ফ্যাশন" } },
   { value: "beauty", label: { en: "Beauty", bn: "বিউটি" } },
@@ -95,20 +95,16 @@ export const CATEGORIES: { value: string; label: Record<Locale, string> }[] = [
 
 /** How full the progress bar is on each screen. */
 export const PROGRESS: Record<StepId, number> = {
-  account: 8, password: 18, verify: 28, shop: 40, category: 52, contact: 64, phonecode: 68, social: 74, district: 84, design: 92, build: 100,
+  account: 10, details: 30, verify: 50, contact: 66, phonecode: 74, design: 90, build: 100,
 };
 
 /** The desktop photo for each screen (/public/signup, 4:5). */
 export const SIDE_IMAGE: Record<StepId, string> = {
   account: "/signup/account.webp",
-  password: "/signup/account.webp",
+  details: "/signup/business.webp",
   verify: "/signup/verify.webp",
-  shop: "/signup/business.webp",
-  category: "/signup/business.webp",
   contact: "/signup/business.webp",
   phonecode: "/signup/verify.webp",
-  social: "/signup/business.webp",
-  district: "/signup/business.webp",
   design: "/signup/business.webp",
   build: "/signup/building.webp",
 };

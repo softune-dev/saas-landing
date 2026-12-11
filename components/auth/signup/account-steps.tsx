@@ -1,14 +1,10 @@
 "use client";
 
-import { Eye, EyeOff } from "lucide-react";
-import type { FormEvent, RefObject } from "react";
+import type { FormEvent } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { DASHBOARD_URL } from "@/lib/site";
 import { GoogleSignIn } from "../google-sign-in";
 import { OTP_LENGTH, OtpBoxes } from "../otp-boxes";
-import { PasswordStrength } from "../password-strength";
-import { RecaptchaDisclosure } from "../recaptcha-disclosure";
-import { RecaptchaV2Fallback, type RecaptchaV2FallbackHandle } from "../recaptcha-v2-fallback";
 import { t, type Locale } from "./signup-copy";
 import { ErrorBox, Heading, PrimaryButton, TextInput } from "./signup-ui";
 
@@ -74,73 +70,6 @@ export function EmailStep({
         </a>
       </p>
     </div>
-  );
-}
-
-/** Second screen: name and password, which also creates the pending account. */
-export function PasswordStep({
-  locale,
-  value,
-  busy,
-  error,
-  showPassword,
-  needsChallenge,
-  hasV2Fallback,
-  v2Token,
-  v2Ref,
-  onChange,
-  onTogglePassword,
-  onV2Verify,
-  onSubmit,
-}: {
-  locale: Locale;
-  value: Account;
-  busy: boolean;
-  error: string | null;
-  showPassword: boolean;
-  needsChallenge: boolean;
-  hasV2Fallback: boolean;
-  v2Token: string | null;
-  v2Ref: RefObject<RecaptchaV2FallbackHandle | null>;
-  onChange: (patch: Partial<Account>) => void;
-  onTogglePassword: () => void;
-  onV2Verify: (token: string | null) => void;
-  onSubmit: (e: FormEvent) => void;
-}) {
-  const L = (en: string, bn: string) => t(locale, en, bn);
-  return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-3">
-      <div className="mb-3">
-        <Heading title={L("Almost done", "প্রায় হয়ে গেছে")} sub={<span className="break-all">{value.email}</span>} />
-      </div>
-      <TextInput label={L("Your name", "আপনার নাম")} required autoFocus autoComplete="name" value={value.fullName} onChange={(e) => onChange({ fullName: e.target.value })} />
-      <TextInput
-        label={L("Create a password", "পাসওয়ার্ড দিন")}
-        type={showPassword ? "text" : "password"}
-        required
-        minLength={8}
-        autoComplete="new-password"
-        value={value.password}
-        onChange={(e) => onChange({ password: e.target.value })}
-        trailing={
-          <button
-            type="button"
-            onClick={onTogglePassword}
-            aria-label={showPassword ? L("Hide password", "পাসওয়ার্ড লুকান") : L("Show password", "পাসওয়ার্ড দেখান")}
-            className="-mr-2 shrink-0 rounded-lg p-2 text-muted transition-colors hover:text-ink"
-          >
-            {showPassword ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
-          </button>
-        }
-      />
-      <PasswordStrength password={value.password} locale={locale} />
-      {needsChallenge && hasV2Fallback ? <RecaptchaV2Fallback ref={v2Ref} onVerify={onV2Verify} /> : null}
-      <ErrorBox message={error} />
-      <PrimaryButton busy={busy} disabled={needsChallenge && !v2Token}>
-        {L("Create account", "একাউন্ট তৈরি করুন")}
-      </PrimaryButton>
-      <RecaptchaDisclosure />
-    </form>
   );
 }
 

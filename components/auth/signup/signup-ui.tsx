@@ -1,14 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, X } from "lucide-react";
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
+import { ChevronDown, ChevronLeft, X } from "lucide-react";
+import { useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
 import { PROGRESS, SIDE_IMAGE, t, type Locale, type StepId } from "./signup-copy";
 
 /** One plain field shape everywhere: a thin border that turns solid on focus.
  * 16px text, so iOS Safari doesn't zoom in. */
 export const boxClass =
-  "flex h-[52px] w-full items-center gap-3 rounded-xl border border-line bg-surface px-4 transition-[border-color,box-shadow] focus-within:border-ink focus-within:shadow-[0_0_0_1px_var(--ink)]";
+  "flex h-[52px] w-full items-center gap-3 rounded-lg border border-line bg-surface px-4 transition-[border-color,box-shadow] focus-within:border-ink focus-within:shadow-[0_0_0_1px_var(--ink)]";
 
 export const bareInputClass = "h-full w-full min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted-soft";
 
@@ -40,9 +40,55 @@ export function TextInput({ label, trailing, ...props }: InputHTMLAttributes<HTM
   );
 }
 
+/** A label above its field, for the long one-screen form where a placeholder
+ * that vanishes on typing would leave people guessing. No hint text: a label
+ * says it. */
+export function Field({ label, optional, htmlFor, children }: { label: string; optional?: string; htmlFor?: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={htmlFor} className="text-[13px] font-semibold text-ink">
+        {label}
+        {optional ? <span className="ml-1.5 font-normal text-muted">{optional}</span> : null}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+/** A text input with a visible label (see Field). */
+export function LabeledInput({ label, optional, trailing, id, ...props }: InputHTMLAttributes<HTMLInputElement> & { label: string; optional?: string; trailing?: ReactNode }) {
+  const auto = useId();
+  const fieldId = id ?? auto;
+  return (
+    <Field label={label} optional={optional} htmlFor={fieldId}>
+      <div className={boxClass}>
+        <input id={fieldId} {...props} className={bareInputClass} />
+        {trailing}
+      </div>
+    </Field>
+  );
+}
+
+/** The browser's own select in the same box: it is searchable by typing, works
+ * with every keyboard and screen reader, and opens the native picker on phones. */
+export function SelectInput({ label, optional, id, children, ...props }: SelectHTMLAttributes<HTMLSelectElement> & { label: string; optional?: string }) {
+  const auto = useId();
+  const fieldId = id ?? auto;
+  return (
+    <Field label={label} optional={optional} htmlFor={fieldId}>
+      <div className={`${boxClass} relative`}>
+        <select id={fieldId} {...props} className="h-full w-full min-w-0 flex-1 appearance-none bg-transparent pr-6 text-base text-ink outline-none">
+          {children}
+        </select>
+        <ChevronDown aria-hidden className="pointer-events-none absolute right-4 size-4 text-muted" />
+      </div>
+    </Field>
+  );
+}
+
 export function ErrorBox({ message }: { message: string | null }) {
   return message ? (
-    <p role="alert" className="rounded-xl bg-rose-500/10 px-4 py-3 text-center text-sm font-medium text-rose-700 dark:text-rose-300">
+    <p role="alert" className="rounded-lg bg-rose-500/10 px-4 py-3 text-center text-sm font-medium text-rose-700 dark:text-rose-300">
       {message}
     </p>
   ) : null;
