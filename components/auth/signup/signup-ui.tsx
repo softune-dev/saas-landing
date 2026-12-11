@@ -1,8 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, ChevronLeft, X } from "lucide-react";
-import { useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
+import { ChevronLeft, X } from "lucide-react";
+import { useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
 import { PROGRESS, SIDE_IMAGE, t, type Locale, type StepId } from "./signup-copy";
 
 /** One plain field shape everywhere: a thin border that turns solid on focus.
@@ -64,23 +64,6 @@ export function LabeledInput({ label, optional, trailing, id, ...props }: InputH
       <div className={boxClass}>
         <input id={fieldId} {...props} className={bareInputClass} />
         {trailing}
-      </div>
-    </Field>
-  );
-}
-
-/** The browser's own select in the same box: it is searchable by typing, works
- * with every keyboard and screen reader, and opens the native picker on phones. */
-export function SelectInput({ label, optional, id, children, ...props }: SelectHTMLAttributes<HTMLSelectElement> & { label: string; optional?: string }) {
-  const auto = useId();
-  const fieldId = id ?? auto;
-  return (
-    <Field label={label} optional={optional} htmlFor={fieldId}>
-      <div className={`${boxClass} relative`}>
-        <select id={fieldId} {...props} className="h-full w-full min-w-0 flex-1 appearance-none bg-transparent pr-6 text-base text-ink outline-none">
-          {children}
-        </select>
-        <ChevronDown aria-hidden className="pointer-events-none absolute right-4 size-4 text-muted" />
       </div>
     </Field>
   );

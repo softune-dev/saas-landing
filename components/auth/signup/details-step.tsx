@@ -6,9 +6,9 @@ import { PasswordStrength } from "../password-strength";
 import { RecaptchaDisclosure } from "../recaptcha-disclosure";
 import { RecaptchaV2Fallback, type RecaptchaV2FallbackHandle } from "../recaptcha-v2-fallback";
 import type { Account } from "./account-steps";
-import { BD_DISTRICTS } from "./bd-districts";
+import { OptionPicker } from "./signup-controls";
 import { CATEGORIES, slugPreview, t, type Business, type Locale } from "./signup-copy";
-import { ErrorBox, Heading, LabeledInput, PrimaryButton, SelectInput } from "./signup-ui";
+import { ErrorBox, Heading, LabeledInput, PrimaryButton } from "./signup-ui";
 
 const SOCIALS = [
   { key: "facebook", name: "Facebook" },
@@ -113,23 +113,13 @@ export function DetailsStep({
         ) : null}
       </div>
 
-      <SelectInput label={L("What do you sell?", "আপনি কী বিক্রি করেন?")} required value={business.category} onChange={(e) => onBusiness({ category: e.target.value })}>
-        <option value="" disabled />
-        {CATEGORIES.map((c) => (
-          <option key={c.value} value={c.value}>
-            {c.label[locale]}
-          </option>
-        ))}
-      </SelectInput>
-
-      <SelectInput label={L("District", "জেলা")} optional={L("Optional", "ঐচ্ছিক")} value={business.district} onChange={(e) => onBusiness({ district: e.target.value })}>
-        <option value="" />
-        {BD_DISTRICTS.map((d) => (
-          <option key={d.name} value={d.name}>
-            {locale === "bn" ? d.bn : d.name}
-          </option>
-        ))}
-      </SelectInput>
+      <OptionPicker
+        id="signup-category"
+        label={L("What do you sell?", "আপনি কী বিক্রি করেন?")}
+        value={business.category}
+        options={CATEGORIES.map((c) => ({ value: c.value, label: c.label[locale] }))}
+        onChange={(category) => onBusiness({ category })}
+      />
 
       <div className="flex flex-col gap-4">
         <button
@@ -159,7 +149,7 @@ export function DetailsStep({
 
       {needsChallenge && hasV2Fallback ? <RecaptchaV2Fallback ref={v2Ref} onVerify={onV2Verify} /> : null}
       <ErrorBox message={error} />
-      <PrimaryButton busy={busy} disabled={needsChallenge && !v2Token}>
+      <PrimaryButton busy={busy} disabled={!business.category || (needsChallenge && !v2Token)}>
         {L("Create account", "একাউন্ট তৈরি করুন")}
       </PrimaryButton>
       <RecaptchaDisclosure />

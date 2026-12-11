@@ -26,6 +26,7 @@ import { EmailStep, VerifyStep, type Account } from "./account-steps";
 import { BuildStep } from "./build-step";
 import { DesignStep } from "./design-step";
 import { ContactStep } from "./contact-steps";
+import { DistrictStep } from "./district-step";
 import { DetailsStep } from "./details-step";
 import { usePhoneCode } from "./use-phone-code";
 import { DEMO_LOOKS, EMPTY_BUSINESS, t, type Business, type Locale, type ShopStage, type StepId } from "./signup-copy";
@@ -136,7 +137,7 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const afterPhone = useRef<ShopStage>("design");
+  const afterPhone = useRef<ShopStage>("district");
   const phone = usePhoneCode(signupToken, (err, fallback) => setError(errText(err, fallback)));
   const [pending, setPending] = useState<Promise<TrialTokensOut> | null>(null);
 
@@ -400,7 +401,8 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
       setAccountStage("account");
     },
     phonecode: () => goTo("contact"),
-    design: () => goTo("contact"),
+    district: () => goTo("contact"),
+    design: () => goTo("district"),
   };
 
   return (
@@ -460,7 +462,7 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
           }}
         />
       ) : step === "contact" ? (
-        <ContactStep locale={locale} value={business} busy={busy} error={error} onChange={patchBusiness} onNext={() => void saveDetails("design")} />
+        <ContactStep locale={locale} value={business} busy={busy} error={error} onChange={patchBusiness} onNext={() => void saveDetails("district")} />
       ) : step === "phonecode" ? (
         <VerifyStep
           locale={locale}
@@ -486,6 +488,8 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
           }}
           onChangeEmail={() => goTo("contact")}
         />
+      ) : step === "district" ? (
+        <DistrictStep locale={locale} value={business} busy={busy} error={error} onChange={patchBusiness} onNext={() => void saveDetails("design")} />
       ) : step === "design" ? (
         <DesignStep
           locale={locale}
