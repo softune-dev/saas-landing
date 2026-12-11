@@ -277,3 +277,32 @@ h3,
   font-display: swap;
   unicode-range: U+0980-09FF, U+0964-0965, U+200C-200D, U+25CC;
 }
+
+/* Help widget mascot (components/chat-widget.tsx): the hand waves for a
+ * moment every few seconds, the eyes blink now and then. */
+.softy-wave {
+  transform-box: view-box;
+  transform-origin: 30px 22px;
+  animation: softy-wave 4.5s ease-in-out infinite;
+}
+@keyframes softy-wave {
+  0%, 58%, 100% { transform: rotate(0deg); }
+  63% { transform: rotate(-24deg); }
+  68% { transform: rotate(16deg); }
+  73% { transform: rotate(-20deg); }
+  78% { transform: rotate(12deg); }
+  84% { transform: rotate(0deg); }
+}
+.softy-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: softy-blink 5.5s ease-in-out infinite;
+}
+@keyframes softy-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  93% { transform: scaleY(0.1); }
+  96% { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .softy-wave, .softy-blink { animation: none; }
+}
