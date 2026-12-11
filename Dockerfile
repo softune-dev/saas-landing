@@ -28,6 +28,10 @@ ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3060 HOSTNAME=0.0.0.0
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
+# next/image keeps optimised images in .next/cache; the server runs as the
+# unprivileged `node` user, so that folder has to exist and be writable by it
+# (otherwise every image is re-optimised on every request).
+RUN mkdir -p .next/cache && chown -R node:node .next/cache
 USER node
 EXPOSE 3060
 CMD ["node", "server.js"]
