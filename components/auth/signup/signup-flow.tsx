@@ -212,7 +212,17 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
     } catch {}
   }, [business, checking, isPreview]);
 
-  const step: StepId = pending ? "build" : !signupToken ? accountStage : !verified ? "verify" : stage;
+  // Google sign-up and returning visits arrive with an account but without the
+  // shop name the server needs at the phone screen, so ask for it first.
+  // Sticky once asked: it must not flip to the phone screen mid-typing the
+  // moment both fields happen to be filled.
+  const [askShop, setAskShop] = useState(false);
+  const missingShop = !!signupToken && verified && stage === "contact" && (!business.shopName.trim() || !business.category);
+  useEffect(() => {
+    if (missingShop) setAskShop(true);
+  }, [missingShop]);
+  const needsShop = askShop && !!signupToken && verified && stage === "contact";
+  const step: StepId = pending ? "build" : !signupToken ? accountStage : !verified ? "verify" : needsShop ? "details" : stage;
 
   function editAccount(patch: Partial<Account>) {
     setAccount((a) => ({ ...a, ...patch }));
@@ -436,7 +446,16 @@ export function SignupFlow({ locale = "en" }: { locale?: Locale }) {
           onBusiness={patchBusiness}
           onTogglePassword={() => setShowPassword((v) => !v)}
           onV2Verify={setV2Token}
-          onSubmit={handleAccount}
+          accountReady={!!signupToken}
+          onSubmit={(e) => {
+            if (!signupToken) return void handleAccount(e);
+            // Nothing to create: the shop details are saved at the phone screen.
+            e.preventDefault();
+            if (business.shopName.trim() && business.category) {
+              setAskShop(false);
+              goTo("contact");
+            }
+          }}
         />
       ) : step === "verify" ? (
         <VerifyStep

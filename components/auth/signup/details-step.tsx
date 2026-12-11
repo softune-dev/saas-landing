@@ -38,6 +38,7 @@ export function DetailsStep({
   onTogglePassword,
   onV2Verify,
   onSubmit,
+  accountReady = false,
 }: {
   locale: Locale;
   account: Account;
@@ -54,6 +55,9 @@ export function DetailsStep({
   onTogglePassword: () => void;
   onV2Verify: (token: string | null) => void;
   onSubmit: (e: FormEvent) => void;
+  /** The account already exists (Google sign-up, or a returning visit), so
+   * only the shop is asked for here and nothing is created. */
+  accountReady?: boolean;
 }) {
   const L = (en: string, bn: string) => t(locale, en, bn);
   const slug = slugPreview(business.shopName);
@@ -66,8 +70,8 @@ export function DetailsStep({
         <Heading title={L("Set up your store", "আপনার স্টোর সেট আপ করুন")} sub={<span className="break-all">{account.email}</span>} />
       </div>
 
-      <Group>{L("Account", "একাউন্ট")}</Group>
-      <LabeledInput
+      {accountReady ? null : <Group>{L("Account", "একাউন্ট")}</Group>}
+      {accountReady ? null : <LabeledInput
         label={L("Your name", "আপনার নাম")}
         placeholder={L("Rahim Uddin", "রহিম উদ্দিন")}
         required
@@ -75,9 +79,9 @@ export function DetailsStep({
         autoComplete="name"
         value={account.fullName}
         onChange={(e) => onAccount({ fullName: e.target.value })}
-      />
+      />}
 
-      <div className="flex flex-col gap-2">
+      {accountReady ? null : <div className="flex flex-col gap-2">
         <LabeledInput
           label={L("Password", "পাসওয়ার্ড")}
           placeholder={L("At least 8 characters", "কমপক্ষে ৮ অক্ষর")}
@@ -99,7 +103,7 @@ export function DetailsStep({
           }
         />
         <PasswordStrength password={account.password} locale={locale} />
-      </div>
+      </div>}
 
       <Group>{L("Your shop", "আপনার দোকান")}</Group>
       <div className="flex flex-col gap-2">
@@ -170,9 +174,9 @@ export function DetailsStep({
       {needsChallenge && hasV2Fallback ? <RecaptchaV2Fallback ref={v2Ref} onVerify={onV2Verify} /> : null}
       <ErrorBox message={error} />
       <PrimaryButton busy={busy} disabled={!business.category || (needsChallenge && !v2Token)}>
-        {L("Create account", "একাউন্ট তৈরি করুন")}
+        {accountReady ? L("Continue", "চালিয়ে যান") : L("Create account", "একাউন্ট তৈরি করুন")}
       </PrimaryButton>
-      <RecaptchaDisclosure />
+      {accountReady ? null : <RecaptchaDisclosure />}
     </form>
   );
 }
