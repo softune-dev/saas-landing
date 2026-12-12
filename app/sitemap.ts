@@ -19,6 +19,8 @@ const STATIC_ROUTES: {
   { path: "/signup", priority: 0.8, changeFrequency: "monthly" },
   { path: "/demo", priority: 0.8, changeFrequency: "monthly" },
   { path: "/about", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/suppliers", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/investors", priority: 0.4, changeFrequency: "monthly" },
   { path: "/brandkit", priority: 0.3, changeFrequency: "yearly" },
   { path: "/careers", priority: 0.4, changeFrequency: "monthly" },
   { path: "/changelog", priority: 0.5, changeFrequency: "weekly" },

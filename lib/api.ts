@@ -116,6 +116,42 @@ export type PlatformContactIn = {
   recaptcha_v2_token: string;
 };
 
+export type SupplierApplicationIn = {
+  business_name: string;
+  contact_name: string;
+  phone: string;
+  email?: string;
+  district: string;
+  category: string;
+  message: string;
+  recaptcha_token: string;
+  recaptcha_v2_token: string;
+};
+
+export async function submitSupplierApplication(data: SupplierApplicationIn): Promise<void> {
+  await request<void>("/public/supplier-applications", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
+export type InvestorInquiryIn = {
+  name: string;
+  email: string;
+  phone?: string;
+  organization?: string;
+  message: string;
+  recaptcha_token: string;
+  recaptcha_v2_token: string;
+};
+
+export async function submitInvestorInquiry(data: InvestorInquiryIn): Promise<void> {
+  await request<void>("/public/investor-inquiries", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+}
+
 export async function submitPlatformContact(
   data: PlatformContactIn,
 ): Promise<void> {
