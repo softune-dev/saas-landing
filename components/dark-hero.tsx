@@ -21,7 +21,7 @@ export function DarkHero({ children }: { children: React.ReactNode }) {
             angle={180}
             flow={0.6}
             silk={0.2}
-            grainAmount={0.06}
+            grainAmount={0}
             saturation={0.9}
             interactive={false}
             clickSwirl={false}
