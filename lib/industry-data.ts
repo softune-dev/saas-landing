@@ -43,7 +43,7 @@ export const INDUSTRY_PAGES: Record<
       },
       {
         q: "Is there a free plan?",
-        a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required, and it is free as long as you're active.",
+        a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required. It is free for your first month; after that you choose a paid plan.",
       },
     ],
     ctaText: "Start Your Fashion Store",
@@ -82,7 +82,7 @@ export const INDUSTRY_PAGES: Record<
       },
       {
         q: "Is there a free plan?",
-        a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required, and it is free as long as you're active.",
+        a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required. It is free for your first month; after that you choose a paid plan.",
       },
     ],
     ctaText: "Start Your Beauty Store",
@@ -121,7 +121,7 @@ export const INDUSTRY_PAGES: Record<
       },
       {
         q: "Is there a free plan?",
-        a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required, and it is free as long as you're active.",
+        a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required. It is free for your first month; after that you choose a paid plan.",
       },
     ],
     ctaText: "Start Your Grocery Store",

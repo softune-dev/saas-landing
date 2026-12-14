@@ -76,7 +76,7 @@ export const DOC_ARTICLES: Record<string, DocArticleContent> = {
         ],
       },
       { type: "p", content: "When a Free store has used its 50 orders for the month, checkout switches to ordering by WhatsApp. The count starts again at the beginning of the next calendar month." },
-      { type: "callout", content: "Free is for stores that are in use. A Free account with no activity for 30 days is deleted after warning emails (90 days if you have paid for a plan before). Logging in, using the dashboard, editing a product or receiving an order counts as activity. When that happens the store, orders, customer records and uploaded files are removed, and your account and store setup details are kept." },
+      { type: "callout", content: "The Free plan lasts one month (30 days). Then you choose a paid plan. If you do not, your store is locked: customers cannot see it and the dashboard only offers payment. 7 days later the store, orders, customer records and uploaded files are deleted, after warning emails. Your account and store setup details are kept." },
       { type: "h2", content: "Paying for a paid plan" },
       { type: "p", content: "Choose 1, 3, 6 or 12 months. Longer periods save about 5%, 10% and 20%." },
       {
@@ -92,10 +92,9 @@ export const DOC_ARTICLES: Record<string, DocArticleContent> = {
       {
         type: "list",
         content: [
-          "The store moves to the Free plan instead of closing",
-          "Data above the Free limits is kept and locked until you renew",
-          "Your 10 best-selling products stay visible and the others are hidden",
-          "A custom domain keeps working for 30 more days",
+          "The store is locked: customers cannot see it until you pay",
+          "Nothing is deleted for 30 days, and paying opens it as it was",
+          "After 30 days the store and its data are permanently deleted",
         ],
       },
     ],
@@ -1391,7 +1390,7 @@ export const DOC_ARTICLES_BN: Record<string, DocArticleContent> = {
         ],
       },
       { type: "p", content: "মাসের 50টি অর্ডার শেষ হলে চেকআউট WhatsApp অর্ডারে চলে যায়। পরের ক্যালেন্ডার মাসে গণনা নতুন করে শুরু হয়।" },
-      { type: "callout", content: "ফ্রি প্ল্যান সচল স্টোরের জন্য। 30 দিন কোনো কার্যকলাপ না থাকলে সতর্কতা ইমেইলের পর ফ্রি অ্যাকাউন্ট মুছে ফেলা হয় (আগে পেইড প্ল্যান নিয়ে থাকলে 90 দিন)। লগইন, ড্যাশবোর্ড ব্যবহার, প্রোডাক্ট এডিট বা অর্ডার পাওয়া সবই কার্যকলাপ। তখন স্টোর, অর্ডার, কাস্টমার রেকর্ড ও আপলোড করা ফাইল মুছে যায়; আপনার অ্যাকাউন্ট ও স্টোর সেটআপের তথ্য রাখা হয়।" },
+      { type: "callout", content: "ফ্রি প্ল্যান এক মাসের (30 দিন)। এরপর একটি পেইড প্ল্যান নিতে হয়। না নিলে স্টোর লক হয়: ক্রেতারা দেখতে পান না, আর ড্যাশবোর্ডে শুধু পেমেন্ট করা যায়। আরও 7 দিন পর সতর্কতা ইমেইলের পর স্টোর, অর্ডার, কাস্টমার রেকর্ড ও আপলোড করা ফাইল মুছে যায়; আপনার অ্যাকাউন্ট ও স্টোর সেটআপের তথ্য রাখা হয়।" },
       { type: "h2", content: "পেইড প্ল্যানের পেমেন্ট" },
       { type: "p", content: "1, 3, 6 বা 12 মাস বেছে নিন। বেশি মেয়াদে প্রায় 5%, 10% ও 20% সাশ্রয়।" },
       {
@@ -1407,10 +1406,9 @@ export const DOC_ARTICLES_BN: Record<string, DocArticleContent> = {
       {
         type: "list",
         content: [
-          "স্টোর বন্ধ না হয়ে ফ্রি প্ল্যানে যায়",
-          "ফ্রি সীমার বাড়তি ডেটা থাকে, রিনিউ করা পর্যন্ত লক থাকে",
-          "বেশি বিক্রি হওয়া 10টি প্রোডাক্ট দেখা যায়, বাকিগুলো লুকানো থাকে",
-          "কাস্টম ডোমেইন আরও 30 দিন চলে",
+          "স্টোর লক হয়: পেমেন্ট না করা পর্যন্ত ক্রেতারা দেখতে পান না",
+          "30 দিন কিছু মোছা হয় না, পেমেন্ট করলে আগের মতোই চালু হয়",
+          "30 দিন পর স্টোর ও তার ডেটা স্থায়ীভাবে মুছে যায়",
         ],
       },
     ],

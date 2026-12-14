@@ -24,12 +24,12 @@ const termsList = [
     content: "All subscriptions, custom layout themes, and usage-based features are billed in advance. You agree to pay all charges incurred under your account at the rates in effect when such charges are incurred. Failure to maintain active billing details may result in account suspension."
   },
   {
-    title: "Free Plan & Inactive Accounts",
-    content: "The Free plan costs nothing and has limits, which are shown on the pricing page. When a Free store reaches its monthly order limit, its checkout switches to ordering by WhatsApp until the next month. The Free plan is available while your account stays active: using the dashboard, logging in, editing a product or receiving an order counts as activity. A Free account with no activity for 30 days is deleted: its store, orders, customer records and uploaded files are removed. For an account that has paid for a plan before, the period is 90 days. We send warning emails before deleting an account. We keep your account details and your store setup, as described in the Privacy Policy."
+    title: "Free Month",
+    content: "Each new store gets one free month (30 days) on the Free plan, which has limits shown on the pricing page. No card is needed. When a Free store reaches its monthly order limit, its checkout switches to ordering by WhatsApp until the next month. When the free month ends, you choose a paid plan. If you do not, the store is locked: customers cannot see it and the dashboard only offers payment and help. A store that stays unpaid for 7 days after that is deleted: its store, orders, customer records and uploaded files are removed. We send warning emails before this happens. A store is not deleted while we are checking a payment you have sent. The free month is given once: after a store is deleted for non-payment, the same email address or phone number cannot start another. We keep your account details and your store setup, as described in the Privacy Policy."
   },
   {
     title: "When a Paid Plan Ends",
-    content: "If a paid plan is not renewed, the account moves to the Free plan. Data above the Free limits is kept but locked until you renew. Your 10 best-selling products stay visible on your store and the others are hidden. A custom domain keeps working for 30 more days, after which the store returns to its SoftuneBD address."
+    content: "If a paid plan is not renewed, the store is locked: customers cannot see it and the dashboard only offers payment and help. Nothing is deleted for 30 days, and paying within that time opens the store as it was. After 30 days the store, orders, customer records and uploaded files are permanently deleted. We send warning emails before this happens."
   },
   {
     title: "ChatGPT Connection (Beta)",

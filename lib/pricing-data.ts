@@ -193,7 +193,7 @@ export const freePlanCard = {
       "150 AI requests (5/day)",
       "0% commission",
     ],
-    note: "Free as long as you're active",
+    note: "Then choose a paid plan",
     cta: "Open a free store",
   },
   bn: {
@@ -207,7 +207,7 @@ export const freePlanCard = {
       "150টি AI রিকোয়েস্ট (5/দিন)",
       "0% কমিশন",
     ],
-    note: "সক্রিয় থাকলে ফ্রি",
+    note: "এরপর পেইড প্ল্যান নিন",
     cta: "ফ্রি স্টোর খুলুন",
   },
 } as const;

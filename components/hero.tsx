@@ -211,7 +211,7 @@ export function Hero({ locale = "en" }: { locale?: Locale }) {
             >
               {isBn ? "নতুন" : "New"}
             </motion.span>
-            <span className="truncate">{isBn ? "ফ্রি প্ল্যান: ৳0-তে আপনার স্টোর" : "Free plan: open your store at ৳0"}</span>
+            <span className="truncate">{isBn ? "প্রথম মাস ফ্রি: ৳0-তে আপনার স্টোর" : "First month free: open your store at ৳0"}</span>
             <MaskIcon src="/icons/arrow-right.svg" className="size-3.5 text-white/60 transition-transform group-hover:translate-x-0.5" />
           </Link>
 

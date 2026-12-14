@@ -32,7 +32,7 @@ export const COMMERCIAL_PAGES: Record<
     faqs: [
       { q: "Is SoftuneBD built specifically for Bangladesh?", a: "Yes - BDT pricing, bKash/Nagad/SSLCommerz payments, and Steadfast/Pathao/RedX/eCourier delivery are native, not advanced features." },
       { q: "Do I need to know how to code?", a: "No - stores are built with a visual theme editor, no code required to launch or run one." },
-      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required, and it is free as long as you're active." },
+      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required. It is free for your first month; after that you choose a paid plan." },
     ],
     ctaText: "Start Free",
     ctaHref: "/signup",
@@ -54,7 +54,7 @@ export const COMMERCIAL_PAGES: Record<
     ],
     faqs: [
       { q: "How fast can I launch a store?", a: "You can sign up, pick a theme, add products, and publish the same day - no development work needed." },
-      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required, and it is free as long as you're active." },
+      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required. It is free for your first month; after that you choose a paid plan." },
     ],
     ctaText: "Start Free",
     ctaHref: "/signup",
@@ -76,7 +76,7 @@ export const COMMERCIAL_PAGES: Record<
     faqs: [
       { q: "Does this work for a mobile-first audience?", a: "Yes - every theme is built mobile-first, since most Bangladeshi shoppers browse and buy on their phones." },
       { q: "Will my store look like every other SoftuneBD shop?", a: "No. SoftuneBD cares about your branding and identity, not a generic storefront that looks like everyone else's. Logo, colors, fonts, and sections stay yours." },
-      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required, and it is free as long as you're active." },
+      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required. It is free for your first month; after that you choose a paid plan." },
     ],
     ctaText: "Start Free",
     ctaHref: "/signup",
@@ -108,7 +108,7 @@ export const COMMERCIAL_PAGES: Record<
     faqs: [
       { q: "Can I migrate my products from Shopify to SoftuneBD?", a: "Products, categories, and images can be set up directly in SoftuneBD's dashboard; there isn't an automated one-click Shopify importer today." },
       { q: "Is SoftuneBD cheaper than Shopify for a Bangladeshi merchant?", a: "SoftuneBD's plans are priced natively in BDT, so there's no currency conversion or international card fee on your subscription itself - compare the current plans on the pricing page for exact numbers." },
-      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required, and it is free as long as you're active." },
+      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required. It is free for your first month; after that you choose a paid plan." },
     ],
     ctaText: "Compare Plans",
     ctaHref: "/pricing",
@@ -139,7 +139,7 @@ export const COMMERCIAL_PAGES: Record<
     },
     faqs: [
       { q: "Do I need a developer to run a SoftuneBD store like I would with WooCommerce?", a: "No - SoftuneBD doesn't require managing a WordPress install, plugins, or hosting; WooCommerce generally does." },
-      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required, and it is free as long as you're active." },
+      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required. It is free for your first month; after that you choose a paid plan." },
     ],
     ctaText: "Compare Plans",
     ctaHref: "/pricing",
@@ -161,7 +161,7 @@ export const COMMERCIAL_PAGES: Record<
     ],
     faqs: [
       { q: "What should I look for in an ecommerce platform in Bangladesh?", a: "Native BDT pricing, built-in bKash/Nagad support, real courier integrations (not just COD), and Cash on Delivery as a first-class option." },
-      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required, and it is free as long as you're active." },
+      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required. It is free for your first month; after that you choose a paid plan." },
     ],
     ctaText: "See SoftuneBD's Plans",
     ctaHref: "/pricing",
@@ -183,7 +183,7 @@ export const COMMERCIAL_PAGES: Record<
     ],
     faqs: [
       { q: "Do I have to stop selling on my Facebook Page?", a: "No - most F-commerce sellers keep the Page for marketing and link to their new SoftuneBD storefront for the actual purchase and checkout." },
-      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required, and it is free as long as you're active." },
+      { q: "Is there a free plan?", a: "Yes. SoftuneBD has a Free plan with 10 products and 50 orders a month. No credit card required. It is free for your first month; after that you choose a paid plan." },
     ],
     ctaText: "Start Free",
     ctaHref: "/signup",

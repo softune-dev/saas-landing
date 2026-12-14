@@ -20,7 +20,7 @@ export const faqData: FaqItem[] = [
   {
     category: "Billing",
     q: "Is there a free plan?",
-    a: "Yes. SoftuneBD has a Free plan: 10 products, 50 orders a month and 100MB of media storage, with no credit card. It is free as long as you're active: a Free store that is not used for 30 days is deleted, after warning emails. We keep your account and store setup details, so you can start again. Paid plans add more products, unlimited orders and more features.",
+    a: "Yes, for your first month: 10 products, 50 orders a month and 100MB of media storage, with no credit card. After one month you choose a paid plan. If you don't, your store is locked, and 7 days later it is deleted, after warning emails. We keep your account and store setup details. The free month is given once. Paid plans add more products, unlimited orders and more features.",
   },
   {
     category: "Billing",
@@ -70,7 +70,7 @@ export const faqData: FaqItem[] = [
   {
     category: "Billing",
     q: "Can I upgrade or downgrade my plan anytime?",
-    a: "Yes. You can move between Starter, Growth and Business and pay for 1, 3, 6 or 12 months. When you move between paid plans, your unused time is carried over by its value. If a paid plan is not renewed, the store moves to Free: extra data is kept but locked.",
+    a: "Yes. You can move between Starter, Growth and Business and pay for 1, 3, 6 or 12 months. When you move between paid plans, your unused time is carried over by its value. If a paid plan is not renewed, the store is locked until you pay, and deleted if it stays unpaid for 30 days.",
   },
   {
     category: "General",
@@ -118,7 +118,7 @@ export const faqDataBn: FaqItem[] = [
   {
     category: "Billing",
     q: "এখানে কি কোনো ফ্রি প্ল্যান আছে?",
-    a: "হ্যাঁ। SoftuneBD-এ ফ্রি প্ল্যান আছে: 10টি প্রোডাক্ট, মাসে 50টি অর্ডার আর 100MB মিডিয়া স্টোরেজ, কোনো ক্রেডিট কার্ড ছাড়া। সক্রিয় থাকলে ফ্রি: 30 দিন ব্যবহার না হলে সতর্কতা ইমেইলের পর ফ্রি স্টোর মুছে ফেলা হয়। আপনার অ্যাকাউন্ট ও স্টোর সেটআপের তথ্য রাখা হয়, তাই আবার শুরু করতে পারবেন। পেইড প্ল্যানে আরও প্রোডাক্ট, আনলিমিটেড অর্ডার ও বেশি ফিচার পাবেন।",
+    a: "হ্যাঁ, প্রথম মাস ফ্রি: 10টি প্রোডাক্ট, মাসে 50টি অর্ডার আর 100MB মিডিয়া স্টোরেজ, কোনো ক্রেডিট কার্ড ছাড়া। এক মাস পর একটি পেইড প্ল্যান নিতে হয়। না নিলে স্টোর লক হয়, আর 7 দিন পর সতর্কতা ইমেইলের পর মুছে ফেলা হয়। আপনার অ্যাকাউন্ট ও স্টোর সেটআপের তথ্য রাখা হয়। ফ্রি মাস একবারই পাওয়া যায়। পেইড প্ল্যানে আরও প্রোডাক্ট, আনলিমিটেড অর্ডার ও বেশি ফিচার পাবেন।",
   },
   {
     category: "Billing",
@@ -168,7 +168,7 @@ export const faqDataBn: FaqItem[] = [
   {
     category: "Billing",
     q: "যেকোনো সময় প্ল্যান আপগ্রেড বা ডাউনগ্রেড করা যাবে?",
-    a: "হ্যাঁ। Starter, Growth ও Business-এর মধ্যে বদলাতে পারবেন এবং 1, 3, 6 বা 12 মাসের জন্য পেমেন্ট করতে পারবেন। পেইড প্ল্যান বদলালে অব্যবহৃত সময় তার মূল্য অনুযায়ী যোগ হয়। রিনিউ না করলে স্টোর ফ্রি প্ল্যানে চলে যায়; বাড়তি ডেটা থাকে, তবে লক থাকে।",
+    a: "হ্যাঁ। Starter, Growth ও Business-এর মধ্যে বদলাতে পারবেন এবং 1, 3, 6 বা 12 মাসের জন্য পেমেন্ট করতে পারবেন। পেইড প্ল্যান বদলালে অব্যবহৃত সময় তার মূল্য অনুযায়ী যোগ হয়। রিনিউ না করলে পেমেন্ট না করা পর্যন্ত স্টোর লক থাকে, আর 30 দিন টাকা না দিলে মুছে ফেলা হয়।",
   },
   {
     category: "General",

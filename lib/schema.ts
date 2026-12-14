@@ -70,7 +70,7 @@ function freeOffer() {
   return {
     "@type": "Offer" as const,
     name: "Free plan",
-    description: "10 products and 50 orders a month. No credit card required. Free as long as you're active.",
+    description: "10 products and 50 orders a month. No credit card required. Free for the first month.",
     price: "0",
     priceCurrency: "BDT",
     priceValidUntil,

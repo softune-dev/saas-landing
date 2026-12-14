@@ -30,7 +30,7 @@ export function FreePlanCard({ locale = "en" }: { locale?: "en" | "bn" }) {
             <span className="text-[40px] leading-none font-bold tracking-[-0.045em]" style={{ fontFamily: "var(--font-heading), sans-serif" }}>
               ৳0
             </span>
-            <span className="text-[13px] font-semibold text-white/85">/mo</span>
+            <span className="text-[13px] font-semibold text-white/85">{isBn ? "প্রথম মাস" : "first month"}</span>
           </p>
           <p className="mt-1.5 text-[12.5px] font-semibold text-white/85">{card.note}</p>
         </div>

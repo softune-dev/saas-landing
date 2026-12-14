@@ -36,12 +36,12 @@ export const BRANDING_CLAIM_BN =
   "SoftuneBD আপনার ব্র্যান্ডের স্বতন্ত্র পরিচয়কে প্রাধান্য দেয়, যাতে আপনার অনলাইন স্টোরটি অনন্য রূপ পায়।";
 
 /** The sign-up button and the line under it. The Free plan's limits live in
- * lib/pricing-data.ts. Say "free as long as you're active", never "free
- * forever": unused Free stores are deleted. */
+ * lib/pricing-data.ts. It is one free month (app/free_month.py): never say or
+ * imply that the Free plan goes on for ever. */
 export const FREE_CTA = "Start Free";
 export const FREE_CTA_BN = "ফ্রিতে শুরু করুন";
-export const FREE_NOTE = "Free plan · No credit card required";
-export const FREE_NOTE_BN = "ফ্রি প্ল্যান · কোনো ক্রেডিট কার্ড লাগবে না";
+export const FREE_NOTE = "First month free · No credit card required";
+export const FREE_NOTE_BN = "প্রথম মাস ফ্রি · কোনো ক্রেডিট কার্ড লাগবে না";
 
 /** Number of stores created and published on the platform. Taken from the
  * database (140 published sites on 17 Oct 2026), so update it from a real

@@ -29,7 +29,7 @@ const privacySections = [
   },
   {
     title: "What We Keep After Deletion",
-    content: "When an account or a store is deleted, for example an inactive Free account, we remove the store from the web, along with its orders, customer records and uploaded files. We keep the account holder's name, email and phone number, and the details used to build the store: its name and address, theme and settings, contact and business details, About, FAQ and policy pages, page content, categories, products and sale events, and how many orders and customers it had. We keep this so that those details can be used again if you come back. We do not keep passwords, connected payment or courier keys, or your shoppers' personal details in this record. You can ask us to erase it at any time by emailing support@softunebd.com."
+    content: "When an account or a store is deleted, for example a store whose free month ended without payment, we remove the store from the web, along with its orders, customer records and uploaded files. We keep the account holder's name, email and phone number, and the details used to build the store: its name and address, theme and settings, contact and business details, About, FAQ and policy pages, page content, categories, products and sale events, and how many orders and customers it had. We keep this so that those details can be used again if you come back, and so that the free month is given only once. We do not keep passwords, connected payment or courier keys, or your shoppers' personal details in this record. You can ask us to erase it at any time by emailing support@softunebd.com."
   },
   {
     title: "Your Rights & Access Options",
