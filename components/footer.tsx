@@ -34,9 +34,7 @@ const colsEn = [
       { label: "Careers", href: "/careers" },
       { label: "For Suppliers", href: "/suppliers" },
       { label: "For Investors", href: "/investors" },
-      { label: "Brand Kit", href: "/brandkit" },
       { label: "Refund Policy", href: "/refund" },
-      { label: "Cookie Policy", href: "/cookie" },
     ],
   },
 ];
@@ -71,9 +69,7 @@ const colsBn = [
       { label: "ক্যারিয়ার", href: "/careers" },
       { label: "সাপ্লায়ারদের জন্য", href: "/bn/suppliers" },
       { label: "বিনিয়োগকারীদের জন্য", href: "/bn/investors" },
-      { label: "ব্র্যান্ড কিট", href: "/brandkit" },
       { label: "Refund Policy", href: "/refund" },
-      { label: "Cookie Policy", href: "/cookie" },
     ],
   },
 ];
@@ -306,14 +302,16 @@ export function Footer({ locale = "en" }: { locale?: "en" | "bn" }) {
                 />
               </a>
               <a
-                href="mailto:support@softunebd.com"
+                href="https://www.youtube.com/@softunebd"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="opacity-70 hover:opacity-100 transition-opacity hover:scale-110"
               >
                 <img
                   loading="lazy"
                   decoding="async"
-                  src="/icons/google.webp"
-                  alt="Email"
+                  src="/icons/youtube.svg"
+                  alt="YouTube"
                   className="size-6 object-contain"
                 />
               </a>
